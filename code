@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Room Booking Portal</title>
+
+    <!-- ===================== CSS (Styling) ===================== -->
+    <style>
+        /* Basic page settings */
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        /* Header at the top */
+        header {
+            background-color: #1e3a5f;
+            color: white;
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            color: #cfd8e3;
+        }
+
+        /* Navigation bar */
+        nav {
+            background-color: #2c5282;
+            text-align: center;
+            padding: 12px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffd166;
+        }
+
+        /* Each section of the page */
+        section {
+            background-color: white;
+            width: 85%;
+            margin: 25px auto;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #1e3a5f;
+            border-bottom: 2px solid #ffd166;
+            padding-bottom: 5px;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #1e3a5f;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        /* Form styling */
+        form label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        form input, form select, form textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #aaa;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 15px;
+            background-color: #2c5282;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 4px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1e3a5f;
+        }
+
+        /* Message shown after booking */
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* Footer at the bottom */
+        footer {
+            background-color: #1e3a5f;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===================== HEADER ===================== -->
+    <header>
+        <h1>Campus Room Booking Portal</h1>
+        <p>Book classrooms, labs and halls for classes, meetings and events</p>
+    </header>
+
+    <!-- ===================== NAVIGATION ===================== -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#rooms">Available Rooms</a>
+        <a href="#book">Book a Room</a>
+        <a href="#bookings">All Bookings</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- ===================== HOME SECTION ===================== -->
+    <section id="home">
+        <h2>Welcome</h2>
+        <p>
+            This portal helps students, teachers and university staff book rooms on campus.
+            Instead of visiting the admin office, you can check which rooms are available
+            and book one online for your class, meeting, society event or group study.
+        </p>
+        <h3>How it works</h3>
+        <ol>
+            <li>Check the list of available rooms.</li>
+            <li>Fill in the booking form with your details.</li>
+            <li>Your booking appears in the bookings list.</li>
+        </ol>
+    </section>
+
+    <!-- ===================== ROOMS SECTION ===================== -->
+    <section id="rooms">
+        <h2>Available Rooms</h2>
+        <table>
+            <tr>
+                <th>Room</th>
+                <th>Type</th>
+                <th>Capacity</th>
+                <th>Facilities</th>
+            </tr>
+            <tr>
+                <td>Room 101</td>
+                <td>Classroom</td>
+                <td>40</td>
+                <td>Whiteboard, Projector</td>
+            </tr>
+            <tr>
+                <td>Room 205</td>
+                <td>Classroom</td>
+                <td>60</td>
+                <td>Whiteboard, Projector, AC</td>
+            </tr>
+            <tr>
+                <td>Computer Lab 1</td>
+                <td>Lab</td>
+                <td>30</td>
+                <td>30 PCs, Internet, Projector</td>
+            </tr>
+            <tr>
+                <td>Seminar Hall</td>
+                <td>Hall</td>
+                <td>150</td>
+                <td>Sound system, Stage, Projector</td>
+            </tr>
+            <tr>
+                <td>Meeting Room A</td>
+                <td>Meeting Room</td>
+                <td>12</td>
+                <td>Conference table, LED screen</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- ===================== BOOKING FORM SECTION ===================== -->
+    <section id="book">
+        <h2>Book a Room</h2>
+        <form id="bookingForm">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="e.g. Ali Khan" required>
+
+            <label for="roll">Roll No / Employee ID</label>
+            <input type="text" id="roll" placeholder="e.g. BCE-24-015" required>
+
+            <label for="department">Department</label>
+            <select id="department" required>
+                <option value="">-- Select Department --</option>
+                <option>Computer Engineering</option>
+                <option>Electrical Engineering</option>
+                <option>Computer Science</option>
+                <option>Business Administration</option>
+                <option>Psychology</option>
+            </select>
+
+            <label for="room">Room</label>
+            <select id="room" required>
+                <option value="">-- Select Room --</option>
+                <option>Room 101</option>
+                <option>Room 205</option>
+                <option>Computer Lab 1</option>
+                <option>Seminar Hall</option>
+                <option>Meeting Room A</option>
+            </select>
+
+            <label for="date">Date</label>
+            <input type="date" id="date" required>
+
+            <label for="slot">Time Slot</label>
+            <select id="slot" required>
+                <option value="">-- Select Time Slot --</option>
+                <option>08:00 - 09:30</option>
+                <option>09:30 - 11:00</option>
+                <option>11:00 - 12:30</option>
+                <option>12:30 - 02:00</option>
+                <option>02:00 - 03:30</option>
+            </select>
+
+            <label for="purpose">Purpose</label>
+            <textarea id="purpose" rows="3" placeholder="e.g. Extra class, society meeting, presentation" required></textarea>
+
+            <button type="submit">Book Room</button>
+        </form>
+
+        <p id="message"></p>
+    </section>
+
+    <!-- ===================== BOOKINGS LIST SECTION ===================== -->
+    <section id="bookings">
+        <h2>All Bookings</h2>
+        <table id="bookingTable">
+            <tr>
+                <th>Name</th>
+                <th>Roll No / ID</th>
+                <th>Department</th>
+                <th>Room</th>
+                <th>Date</th>
+                <th>Time Slot</th>
+                <th>Purpose</th>
+            </tr>
+            <!-- New bookings will be added here by JavaScript -->
+        </table>
+    </section>
+
+    <!-- ===================== CONTACT SECTION ===================== -->
+    <section id="contact">
+        <h2>Contact Admin Office</h2>
+        <p><strong>Office:</strong> Admin Block, Ground Floor</p>
+        <p><strong>Email:</strong> admin@university.edu.pk</p>
+        <p><strong>Phone:</strong> 042-1234567</p>
+        <p><strong>Timings:</strong> Monday to Friday, 9:00 AM - 4:00 PM</p>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer>
+        <p>&copy; 2026 Campus Room Booking Portal | University Administration</p>
+    </footer>
+
+    <!-- ===================== JAVASCRIPT ===================== -->
+    <script>
+        // Get the form, table and message elements from the page
+        var form = document.getElementById("bookingForm");
+        var table = document.getElementById("bookingTable");
+        var message = document.getElementById("message");
+
+        // This list stores all bookings made
+        var bookings = [];
+
+        // Runs when the user clicks "Book Room"
+        form.addEventListener("submit", function (event) {
+            event.preventDefault(); // stop the page from reloading
+
+            // Read the values the user typed
+            var name = document.getElementById("name").value;
+            var roll = document.getElementById("roll").value;
+            var department = document.getElementById("department").value;
+            var room = document.getElementById("room").value;
+            var date = document.getElementById("date").value;
+            var slot = document.getElementById("slot").value;
+            var purpose = document.getElementById("purpose").value;
+
+            // Check if the same room is already booked on the same date and time
+            for (var i = 0; i < bookings.length; i++) {
+                if (bookings[i].room == room && bookings[i].date == date && bookings[i].slot == slot) {
+                    message.style.color = "red";
+                    message.textContent = "Sorry! " + room + " is already booked on " + date + " at " + slot + ".";
+                    return; // stop here, don't add the booking
+                }
+            }
+
+            // Save the booking
+            bookings.push({ room: room, date: date, slot: slot });
+
+            // Add a new row to the bookings table
+            var row = table.insertRow();
+            row.insertCell(0).textContent = name;
+            row.insertCell(1).textContent = roll;
+            row.insertCell(2).textContent = department;
+            row.insertCell(3).textContent = room;
+            row.insertCell(4).textContent = date;
+            row.insertCell(5).textContent = slot;
+            row.insertCell(6).textContent = purpose;
+
+            // Show success message and clear the form
+            message.style.color = "green";
+            message.textContent = "Booking confirmed! " + room + " is booked for you on " + date + " at " + slot + ".";
+            form.reset();
+        });
+    </script>
+
+</body>
+</html>
